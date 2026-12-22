@@ -10,7 +10,10 @@ from app.utils.jwt_utils import TokenError, verify_access_token
 def require_auth(view: Callable[..., Any]) -> Callable[..., Any]:
     @wraps(view)
     def wrapped(*args: Any, **kwargs: Any) -> Any:
+        # Request `Authorization` value
         auth_header = request.headers.get("Authorization", "")
+
+        # Check if auth_header is valid
         if not auth_header.startswith("Bearer "):
             return (
                 jsonify(
@@ -22,6 +25,7 @@ def require_auth(view: Callable[..., Any]) -> Callable[..., Any]:
                 401,
             )
 
+        # Get and clean auth_header token
         token = auth_header[len("Bearer ") :].strip()
         if not token:
             return (
@@ -34,6 +38,7 @@ def require_auth(view: Callable[..., Any]) -> Callable[..., Any]:
                 401,
             )
 
+        # Request payload and find session
         try:
             payload = verify_access_token(
                 token=token,
