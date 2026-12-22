@@ -2,8 +2,8 @@ import { useState, useEffect, useMemo, FormEvent, ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { SignUpFormState, FormErrors } from "../../props";
-import { setAuthSession } from "../../utils/auth";
 import SuccessToast from "../ui/SuccessToast/SuccessToast";
+import { setAuthSession } from "../../utils/auth";
 import "./SignUp.css";
 
 const INITIAL_STATE: SignUpFormState = {
@@ -116,6 +116,7 @@ export default function SignUp() {
         }),
       });
       const loginData = await loginResponse.json();
+
       if (loginResponse.ok && loginData.success) {
         setAuthSession({
           accessToken: loginData.data.access_token,
